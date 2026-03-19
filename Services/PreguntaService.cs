@@ -47,7 +47,7 @@ namespace ApiConciertos.Services
 
         public async Task<bool> ChangeStatus(Guid id)
         {
-            // Verificamos si existe o no el registro
+ 
             var existe = await getById(id);
             if (existe == null) return false;
 

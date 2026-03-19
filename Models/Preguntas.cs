@@ -8,9 +8,13 @@ namespace ApiConciertos.Models
     {
         [Key]
         public Guid PreguntaId { get; set; }
+
+        [Required]
         public string Enunciado { get; set; }
         public string Categoria { get; set; }
         public string Estado { get; set; } = string.Empty;
+
+        public string isActive { get; set; }
 
 
 

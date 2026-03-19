@@ -18,9 +18,7 @@ namespace ApiConciertos.Services
         }
         public async Task<List<Respuestas?>> getByClientId(Guid client_id, string identifier)
         {
-            // llamamos el método que valida si realmente el cliente es quién dice ser
-            // es decir, validamos que el JWT generado si corresponda al cliente
-            // del cual se desea obtener la información
+  
             if (!await validateIdentity(RespuestasId)) return null;
 
             return await _context.Tickets.Include(t => t.Evento).Where(c => c.ClienteId == client_id).ToListAsync();
