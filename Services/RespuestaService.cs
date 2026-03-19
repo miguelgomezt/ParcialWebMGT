@@ -53,22 +53,6 @@ namespace ApiConciertos.Services
             await _context.SaveChangesAsync();
             return true;
         }
-
-
-        /***
-         * Creamos un método privado con la finalidad de validar el token y la vulnerabilidad de cibersegurudad BOLA
-         * Broken Object Leven Authorization
-         * Esta vulnerabilidad consiste en que se puede tener un token de un cliente y con este rol de cliente
-         * Acceder a los endpoints que tien autorizados, pero ¿qué garantiza que yo si soy el cliente?
-         * Es decir, podemos reclamar un JWT con el rol de Cliente y este puede entrar a los endpoints
-         * autorizados para el rol de cliente, eso no significa que el cliente Carlos, pueda ver la información
-         * de la cliente Mariana.
-         * Para evitar esa suplantación de identidad en el modelo de cliente se agrega una Fk con IdentityUser
-         * Que es la clase que administra los usuarios
-         * El id del usuario como ya ha sido agregado previamente en el JWT como un claim lo vamos a tomar
-         * Y validar contra el IdentityID que tiene el cliente al momento de su creación
-         * Si estos no coinciden es una suplatanción, de lo contrario si es el cliente que dice ser
-         */
         private async Task<bool> validateIdentity(Guid pregunta)
         {
             var preguntaExist = await _context.Pregunta.FindAsync(pregunta);
